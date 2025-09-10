@@ -1,0 +1,15 @@
+services:
+  - type: web            # we want a web service
+    name: n8n            # the name that will show in Render
+    env: docker          # tell Render we're using a Docker image
+    plan: free           # use the free plan
+    autoDeploy: true     # auto-deploy when you push to GitHub
+    envVars:             # environment variables for n8n
+      - key: N8N_HOST
+        value: your-n8n.onrender.com     # we'll change this to the real URL after deploy
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_PORT
+        value: 10000                     # Render expects the app to listen on this port
+      - key: WEBHOOK_URL
+        value: https://your-n8n.onrender.com/
